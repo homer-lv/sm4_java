@@ -6,7 +6,7 @@ public class SM4Test {
     public static void main(String[] args) {
         // key必须是16位
         byte[] key = "1234567887654321".getBytes();//128bit(16byte)
-        byte[] plaintext = "1234567812345678".getBytes();//128bit(16byte)
+        byte[] plaintext = "123456781234567812345678123456781234567812345678".getBytes();//128bit(16byte)
 
 
         SM4 sm4_t = new SM4(key);

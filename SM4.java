@@ -68,12 +68,32 @@ public class SM4 {
 
     /* 加密 */
     public byte[] encrypt(byte[] plaintext) {
-        return sm4Main(plaintext, key_r, 0);
+        byte[] encryptB = new byte[plaintext.length];
+        int loop = encryptB.length/16;
+        byte[] oriB = new byte[16];
+        byte[] eB = null;
+
+        for (int i=0; i<loop; i++) {
+            System.arraycopy(plaintext, i*16, oriB, 0, 16);
+            eB = sm4Main(oriB, key_r, 0);
+            System.arraycopy(eB, 0, encryptB, i*16, 16);
+        }
+        return encryptB;
     }
 
     /* 解密 */
     public byte[] decrypt(byte[] ciphertext) {
-        return sm4Main(ciphertext, key_r, 1);
+        byte[] decryptB = new byte[ciphertext.length];
+        int loop = decryptB.length/16;
+        byte[] oriB = new byte[16];
+        byte[] eB = null;
+
+        for (int i=0; i<loop; i++) {
+            System.arraycopy(ciphertext, i*16, oriB, 0, 16);
+            eB = sm4Main(oriB, key_r, 1);
+            System.arraycopy(eB, 0, decryptB, i*16, 16);
+        }
+        return decryptB;
     }
 
     /* 将32比特数拆分成4个8比特数 */
